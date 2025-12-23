@@ -20,55 +20,60 @@ High-level Puppeteer helper with stealth mode, network monitoring, websocket obs
 npm install pptr-helper
 ```
 
-Make sure your `package.json` is in ESM mode:
+## Usage
 
-```json
-{
-    "type": "module",
-    "dependencies": {
-        "puppeteer": "^24.34.0",
-        "puppeteer-extra": "^3.3.6",
-        "puppeteer-extra-plugin-stealth": "^2.11.2",
-        "puppeteer-extra-plugin-adblocker": "^2.13.6"
-    }
-}
-```
-
-## Quick Usage
-
+### ESM (ES Modules)
 ```javascript
-import Pptr from './src/pptr.js'
+import Pptr from 'pptr-helper';
 
-const helper = new Pptr({
-    headless: false,
-    timeout: 60000
-})
+const scraper = new Pptr({
+  headless: 'new',
+  timeout: 30000
+});
 
-// Initialize browser
-await helper.init()
+await scraper.init();
+await scraper.goto('https://example.com');
 
-// Navigate to URL
-await helper.goto('https://example.com')
+// Monitor network requests
+scraper.monitorRequests();
 
-// Extract data
-const data = await helper.extractData(() => {
-    return {
-        title: document.title,
-        description: document.querySelector('meta[name="description"]')?.content
-    }
-})
+// Human-like typing
+await scraper.humanType('#search', 'Hello World');
 
-console.log(data)
-
-// Take screenshot
-await helper.screenshot({ 
-    path: 'screenshot.png', 
-    fullPage: true 
-})
-
-// Clean up
-await helper.close()
+await scraper.close();
 ```
+
+### CommonJS
+```javascript
+const Pptr = require('pptr-helper');
+
+(async () => {
+  const scraper = new Pptr();
+  await scraper.init();
+  await scraper.goto('https://example.com');
+  await scraper.close();
+})();
+```
+
+## API Documentation
+
+### Constructor Options
+
+- `headless`: Browser headless mode (default: 'new')
+- `viewport`: Browser viewport size
+- `userAgent`: Custom user agent
+- `timeout`: Default timeout in milliseconds
+
+### Methods
+
+- `init()`: Initialize browser and page
+- `goto(url, options)`: Navigate to URL
+- `monitorRequests(filter)`: Monitor network requests
+- `monitorResponses(filter)`: Monitor network responses
+- `humanType(selector, text, options)`: Type like a human
+- `humanClick(selector, options)`: Click with random delay
+- `screenshot(options)`: Take screenshot
+- `extractData(extractor)`: Extract data from page
 
 ## Documentation
 

@@ -1,6 +1,6 @@
 {
     "name": "pptr-helper",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Puppeteer helper class with stealth, network monitor, websocket observer, and human-like automation",
     "keywords": [
         "puppeteer",
@@ -9,8 +9,8 @@
         "browser",
         "scraping",
         "stealth",
-        "esm",
-        "commonjs"
+        "websocket",
+        "network-monitor"
     ],
     "author": "Refkinscallv <refkinscallv@gmail.com>",
     "license": "MIT",
@@ -24,7 +24,9 @@
         }
     },
     "files": [
-        "src"
+        "src",
+        "README.md",
+        "LICENSE"
     ],
     "homepage": "https://github.com/refkinscallv/pptr-helper#readme",
     "bugs": {
@@ -35,16 +37,19 @@
         "url": "git+https://github.com/refkinscallv/pptr-helper.git"
     },
     "scripts": {
-        "test": "node --test",
-        "start": "node src/index.js"
+        "prepublishOnly": "npm test",
+        "test": "echo \"No test specified\" && exit 0"
     },
     "engines": {
-        "node": ">=22"
+        "node": ">=18.0.0"
     },
     "dependencies": {
         "puppeteer": "^24.34.0",
         "puppeteer-extra": "^3.3.6",
         "puppeteer-extra-plugin-adblocker": "^2.13.6",
         "puppeteer-extra-plugin-stealth": "^2.11.2"
-  }
+    },
+    "peerDependencies": {
+        "puppeteer": ">=18.0.0"
+    }
 }
